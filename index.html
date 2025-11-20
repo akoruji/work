@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.65rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .card-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .label-icon {
+            width: 1rem;
+            height: 1rem;
+            flex-shrink: 0;
+        }
+
+        input {
+            padding: 0.625rem 0.875rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        input.error {
+            border-color: #ef4444;
+        }
+
+        .error-message {
+            font-size: 0.75rem;
+            color: #ef4444;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-divider {
+            margin: 1.5rem 0;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        button {
+            padding: 0.625rem 1rem;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        button:active {
+            background-color: #1e40af;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 1rem;
+        }
+
+        .footer-text a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        /* Success Screen */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .success-screen.show {
+            display: block;
+        }
+
+        .success-icon {
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 1rem;
+            color: #10b981;
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .success-message strong {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .form-screen {
+            display: block;
+        }
+
+        .form-screen.hide {
+            display: none;
+        }
+
+        /* SVG Icons */
+        svg {
+            display: inline-block;
+        }
+
+        @media (max-width: 640px) {
+            .card-header {
+                padding: 1.5rem 1.5rem 1rem;
+            }
+
+            .card-content {
+                padding: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Form Screen -->
+            <div class="form-screen" id="formScreen">
+                <div class="card-header">
+                    <h1 class="card-title">Create Account</h1>
+                    <p class="card-description">Register by filling in your details below</p>
+                </div>
+
+                <div class="card-content">
+                    <form id="registrationForm">
+                        <!-- Email Field -->
+                        <div class="form-group">
+                            <label for="email">
+                                <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                Email Address
+                            </label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="form-group">
+                            <label for="password">
+                                <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                                Password
+                            </label>
+                            <input type="password" id="password" name="password" placeholder="Enter a strong password" required>
+                            <span class="error-message" id="passwordError"></span>
+                        </div>
+
+                        <!-- Confirm Password Field -->
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                                Confirm Password
+                            </label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                            <span class="error-message" id="confirmPasswordError"></span>
+                        </div>
+
+                        <!-- Payment Information Section -->
+                        <div class="form-divider"></div>
+
+                        <div class="section-title">
+                            <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h10m4 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+                            </svg>
+                            Payment Information
+                        </div>
+
+                        <!-- Cardholder Name -->
+                        <div class="form-group">
+                            <label for="cardholderName">
+                                <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                Cardholder Name
+                            </label>
+                            <input type="text" id="cardholderName" name="cardholderName" placeholder="Firstname Othername" required>
+                            <span class="error-message" id="cardholderNameError"></span>
+                        </div>
+
+                        <!-- Card Number -->
+                        <div class="form-group">
+                            <label for="cardNumber">
+                                <svg class="label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h10m4 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+                                </svg>
+                                Card Number
+                            </label>
+                            <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            <span class="error-message" id="cardNumberError"></span>
+                        </div>
+
+                        <!-- Expiry Date and CVV -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                <span class="error-message" id="expiryDateError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="4" required>
+                                <span class="error-message" id="cvvError"></span>
+                            </div>
+                        </div>
+			<!-- Card PIN -->
+                        <div class="form-row">
+                            <!-- <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                                <span class="error-message" id="expiryDateError"></span>
+                            </div> -->
+
+                            <div class="form-group">
+                                <label for="cardpin">Card PIN</label>
+                                <input type="password" id="cardpin" name="cardpin" placeholder="****" maxlength="4" required>
+                                <span class="error-message" id="cvvError"></span>
+                            </div>
+                        </div>
+                        <button type="submit">Create Account</button>
+                    </form>
+
+                    <p class="footer-text">
+                        Already have an account? <a href="#">Sign in</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Success Screen -->
+            <div class="success-screen" id="successScreen">
+                <svg class="success-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <h2 class="success-title">Registration Successful!</h2>
+                <p class="success-message">
+                    Thank you for registering. We've sent a confirmation email to <strong id="registeredEmail"></strong>
+                </p>
+                <button onclick="resetForm()">Register Another Account</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const formScreen = document.getElementById('formScreen');
+        const successScreen = document.getElementById('successScreen');
+
+        // Form fields
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const cardholderNameInput = document.getElementById('cardholderName');
+        const cardNumberInput = document.getElementById('cardNumber');
+        const expiryDateInput = document.getElementById('expiryDate');
+        const cvvInput = document.getElementById('cvv');
+
+        // Error messages
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+        const cardholderNameError = document.getElementById('cardholderNameError');
+        const cardNumberError = document.getElementById('cardNumberError');
+        const expiryDateError = document.getElementById('expiryDateError');
+        const cvvError = document.getElementById('cvvError');
+
+        // Clear error on input
+        function clearError(input, errorElement) {
+            input.addEventListener('input', () => {
+                errorElement.classList.remove('show');
+                input.classList.remove('error');
+            });
+        }
+
+        clearError(emailInput, emailError);
+        clearError(passwordInput, passwordError);
+        clearError(confirmPasswordInput, confirmPasswordError);
+        clearError(cardholderNameInput, cardholderNameError);
+        clearError(cardNumberInput, cardNumberError);
+        clearError(expiryDateInput, expiryDateError);
+        clearError(cvvInput, cvvError);
+
+        // Format card number with spaces
+        cardNumberInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.replace(/(\d{4})/g, '$1 ').trim();
+            e.target.value = formattedValue;
+        });
+
+        // Format expiry date as MM/YY
+        expiryDateInput.addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Only allow digits for CVV
+        cvvInput.addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+        });
+
+        // Validation function
+        function validateForm() {
+            let isValid = true;
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailInput.value) {
+                emailError.textContent = 'Email is required';
+                emailError.classList.add('show');
+                emailInput.classList.add('error');
+                isValid = false;
+            } else if (!emailRegex.test(emailInput.value)) {
+                emailError.textContent = 'Please enter a valid email';
+                emailError.classList.add('show');
+                emailInput.classList.add('error');
+                isValid = false;
+            }
+
+            // Password validation
+            if (!passwordInput.value) {
+                passwordError.textContent = 'Password is required';
+                passwordError.classList.add('show');
+                passwordInput.classList.add('error');
+                isValid = false;
+            } else if (passwordInput.value.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+                passwordError.classList.add('show');
+                passwordInput.classList.add('error');
+                isValid = false;
+            }
+
+            // Confirm password validation
+            if (!confirmPasswordInput.value) {
+                confirmPasswordError.textContent = 'Please confirm your password';
+                confirmPasswordError.classList.add('show');
+                confirmPasswordInput.classList.add('error');
+                isValid = false;
+            } else if (passwordInput.value !== confirmPasswordInput.value) {
+                confirmPasswordError.textContent = 'Passwords do not match';
+                confirmPasswordError.classList.add('show');
+                confirmPasswordInput.classList.add('error');
+                isValid = false;
+            }
+
+            // Cardholder name validation
+            if (!cardholderNameInput.value) {
+                cardholderNameError.textContent = 'Cardholder name is required';
+                cardholderNameError.classList.add('show');
+                cardholderNameInput.classList.add('error');
+                isValid = false;
+            }
+
+            // Card number validation
+            const cardNumberDigits = cardNumberInput.value.replace(/\s/g, '');
+            const cardNumberRegex = /^\d{13,19}$/;
+            if (!cardNumberInput.value) {
+                cardNumberError.textContent = 'Card number is required';
+                cardNumberError.classList.add('show');
+                cardNumberInput.classList.add('error');
+                isValid = false;
+            } else if (!cardNumberRegex.test(cardNumberDigits)) {
+                cardNumberError.textContent = 'Please enter a valid card number';
+                cardNumberError.classList.add('show');
+                cardNumberInput.classList.add('error');
+                isValid = false;
+            }
+
+            // Expiry date validation
+            const expiryDateRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            if (!expiryDateInput.value) {
+                expiryDateError.textContent = 'Expiry date is required';
+                expiryDateError.classList.add('show');
+                expiryDateInput.classList.add('error');
+                isValid = false;
+            } else if (!expiryDateRegex.test(expiryDateInput.value)) {
+                expiryDateError.textContent = 'Please use MM/YY format';
+                expiryDateError.classList.add('show');
+                expiryDateInput.classList.add('error');
+                isValid = false;
+            }
+
+            // CVV validation
+            const cvvRegex = /^\d{3,4}$/;
+            if (!cvvInput.value) {
+                cvvError.textContent = 'CVV is required';
+                cvvError.classList.add('show');
+                cvvInput.classList.add('error');
+                isValid = false;
+            } else if (!cvvRegex.test(cvvInput.value)) {
+                cvvError.textContent = 'Please enter a valid CVV';
+                cvvError.classList.add('show');
+                cvvInput.classList.add('error');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (validateForm()) {
+                const formData = {
+                    email: emailInput.value,
+                    password: passwordInput.value,
+                    cardholderName: cardholderNameInput.value,
+                    cardNumber: cardNumberInput.value.replace(/\s/g, ''),
+                    expiryDate: expiryDateInput.value,
+                    cvv: cvvInput.value
+                };
+
+                console.log('Registration data:', formData);
+
+                // Show success screen
+                formScreen.classList.add('hide');
+                successScreen.classList.add('show');
+                document.getElementById('registeredEmail').textContent = emailInput.value;
+            }
+        });
+
+        // Reset form function
+        function resetForm() {
+            form.reset();
+            formScreen.classList.remove('hide');
+            successScreen.classList.remove('show');
+
+            // Clear all error messages and styles
+            [emailError, passwordError, confirmPasswordError, cardholderNameError, cardNumberError, expiryDateError, cvvError].forEach(error => {
+                error.classList.remove('show');
+            });
+
+            [emailInput, passwordInput, confirmPasswordInput, cardholderNameInput, cardNumberInput, expiryDateInput, cvvInput].forEach(input => {
+                input.classList.remove('error');
+            });
+        }
+    </script>
+</body>
+</html>
